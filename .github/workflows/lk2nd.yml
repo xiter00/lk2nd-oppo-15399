@@ -17,7 +17,7 @@ on:
 jobs:
   build:
     name: ${{ inputs.platform }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       # Install dtc for lk2nd (not needed for lk1st without device tree)
       - name: Install additional build dependencies
