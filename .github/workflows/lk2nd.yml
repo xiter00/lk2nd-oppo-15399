@@ -27,6 +27,13 @@ jobs:
         uses: carlosperate/arm-none-eabi-gcc-action@v1
       - run: arm-none-eabi-gcc --version
       - uses: actions/checkout@v4
+      - name: Fix Header Guard Typos
+        run: |
+          sed -i 's/__ARHC_ARM_OPS_H/__ARCH_ARM_OPS_H/g' arch/arm/include/arch/arm/ops.h
+          sed -i 's/__CRYPYO_HASH_H__/__CRYPTO_HASH_H__/g' platform/msm_shared/include/crypto_hash.h
+          sed -i 's/__CRYPYO5_ENG_H__/__CRYPTO5_ENG_H__/g' platform/msm_shared/include/crypto5_eng.h
+          sed -i 's/__CRYPYO5_WRAPPER_H__/__CRYPTO5_WRAPPER_H__/g' platform/msm_shared/include/crypto5_wrapper.h
+          
       - name: Build
         run: git clean -dxf && make -j$(nproc) TOOLCHAIN_PREFIX=arm-none-eabi-
              ${{ inputs.options }} ${{ inputs.project }}-${{ inputs.platform }}
