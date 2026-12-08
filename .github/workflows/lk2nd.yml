@@ -33,7 +33,8 @@ jobs:
           sed -i 's/__CRYPYO_HASH_H__/__CRYPTO_HASH_H__/g' platform/msm_shared/include/crypto_hash.h
           sed -i 's/__CRYPYO5_ENG_H__/__CRYPTO5_ENG_H__/g' platform/msm_shared/include/crypto5_eng.h
           sed -i 's/__CRYPYO5_WRAPPER_H__/__CRYPTO5_WRAPPER_H__/g' platform/msm_shared/include/crypto5_wrapper.h
-          
+          sed -i 's/__PLATFORM_MSM_SHARED_QRMR_MMAP_H/__PLATFORM_MSM_SHARED_QTMR_MMAP_H/g' platform/msm_shared/include/qtimer_mmap_hw.h
+                    
       - name: Build
         run: git clean -dxf && make -j$(nproc) TOOLCHAIN_PREFIX=arm-none-eabi-
              ${{ inputs.options }} ${{ inputs.project }}-${{ inputs.platform }}
